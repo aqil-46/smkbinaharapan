@@ -1,0 +1,1132 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB Online - SMK Bina Harapan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-color: #1a3a6b;
+            --secondary-color: #ff6b35;
+            --accent-color: #f7931e;
+            --dark-color: #0d1b2a;
+            --light-color: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--dark-color);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .btn-register {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-register:hover {
+            background-color: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('img/depan.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn-hero {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-hero:hover {
+            background-color: #d67f1a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(247, 147, 30, 0.3);
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .info-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+
+        .step-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(26, 58, 107, 0.3);
+        }
+
+        .step-card h3 {
+            margin-top: 20px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .step-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Programs Section */
+        .programs-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .program-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .program-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .program-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .program-content {
+            padding: 25px;
+        }
+
+        .program-content h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .program-content p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .program-link {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .program-link:hover {
+            color: var(--accent-color);
+        }
+
+        .program-link i {
+            margin-left: 5px;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: rgba(26, 58, 107, 0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 15px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .author-info h4 {
+            margin: 0;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .author-info p {
+            margin: 0;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-cta:hover {
+            background-color: #d67f1a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(247, 147, 30, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 0 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-about p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .footer-contact h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .contact-item {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+
+        .contact-item i {
+            margin-right: 15px;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .contact-item p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .social-links {
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .modal-body h5 {
+            color: var(--primary-color);
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .modal-body ul {
+            padding-left: 20px;
+        }
+
+        .modal-body ul li {
+            margin-bottom: 8px;
+        }
+
+        .modal-footer {
+            background-color: #f8f9fa;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .info-card, .step-card, .program-card, .testimonial-card {
+                margin-bottom: 30px;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-section p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                text-align: center;
+            }
+            
+            .hero-image {
+                margin-top: 40px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .btn-hero, .btn-cta {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>SMK Bina Harapan
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#programs">Program</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#steps">Cara Pendaftaran</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="register.php" class="btn btn-register">Daftar Sekarang</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+ 
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="animate__animated animate__fadeInLeft">PPDB Online SMK Bina Harapan</h1>
+                    <p class="animate__animated animate__fadeInLeft animate__delay-1s">Membuka pendaftaran siswa baru tahun ajaran 2025/2026. Bergabunglah dengan kami untuk masa depan yang cerah!</p>
+                    <a href="register.php" class="btn-hero animate__animated animate__fadeInUp animate__delay-2s">
+                        <i class="fas fa-user-plus me-2"></i>Daftar Sekarang
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image animate__animated animate__fadeInRight">
+                        <img src="img/depan.jpg" alt="Students" class="img-fluid rounded-3 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="about">
+        <div class="container">
+            <div class="section-title animate__animated animate__fadeIn">
+                <h2>Mengapa Memilih SMK Bina Harapan?</h2>
+                <p>Kami menyediakan pendidikan berkualitas dengan fasilitas modern dan program unggulan</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 animate__animated animate__fadeInUp">
+                    <div class="info-card">
+                        <i class="fas fa-award"></i>
+                        <h3>Akreditasi A</h3>
+                        <p>Sekolah kami telah terakreditasi A dengan standar pendidikan yang tinggi dan kurikulum yang selalu diperbarui sesuai kebutuhan industri.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="info-card">
+                        <i class="fas fa-industry"></i>
+                        <h3>Link & Match Industri</h3>
+                        <p>Kerjasama dengan berbagai perusahaan ternama untuk memastikan lulusan siap kerja dan memiliki kompetensi yang dibutuhkan dunia industri.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="info-card">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Fasilitas Modern</h3>
+                        <p>Laboratorium komputer, bengkel praktik, perpustakaan digital, dan fasilitas penunjang pembelajaran lainnya yang memadai.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps-section" id="steps">
+        <div class="container">
+            <div class="section-title animate__animated animate__fadeIn">
+                <h2>Tahapan Pendaftaran</h2>
+                <p>Ikuti langkah-langkah mudah untuk mendaftar di SMK Bina Harapan</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 animate__animated animate__fadeInUp">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Persiapan Dokumen</h3>
+                        <p>Siapkan dokumen yang diperlukan seperti akta kelahiran, KK, ijazah, dan pas foto terbaru.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Isi Formulir Online</h3>
+                        <p>Lengkapi formulir pendaftaran secara online dengan data diri yang valid dan benar.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Konfirmasi & Verifikasi</h3>
+                        <p>Lakukan pembayaran dan verifikasi data. Tunggu pengumuman hasil seleksi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs-section" id="programs">
+        <div class="container">
+            <div class="section-title animate__animated animate__fadeIn">
+                <h2>Program Keahlian</h2>
+                <p>Pilih program keahlian sesuai minat dan bakat Anda</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 animate__animated animate__fadeInUp">
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+                            <span class="program-badge">Unggulan</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Teknik Informatika</h3>
+                            <p>Mempelajari pemrograman, jaringan komputer, dan pengembangan perangkat lunak untuk era digital.</p>
+                            <a href="#" class="program-link" data-bs-toggle="modal" data-bs-target="#informatikaModal">Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+                            <span class="program-badge">Populer</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Teknik Mesin</h3>
+                            <p>Mempelajari perancangan, perawatan, dan operasional mesin industri untuk berbagai sektor manufaktur.</p>
+                            <a href="#" class="program-link" data-bs-toggle="modal" data-bs-target="#mesinModal">Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+                            <span class="program-badge">Baru</span>
+                        </div>
+                        <div class="program-content">
+                            <h3>Teknik Elektronika</h3>
+                            <p>Mempelajari sistem elektronika, otomasi industri, dan teknologi komunikasi modern.</p>
+                            <a href="#" class="program-link" data-bs-toggle="modal" data-bs-target="#elektronikaModal">Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title animate__animated animate__fadeIn">
+                <h2>Apa Kata Mereka?</h2>
+                <p>Dengarkan pengalaman para siswa dan alumni SMK Bina Harapan</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 animate__animated animate__fadeInUp">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"SMK Bina Harapan memberikan saya bekal ilmu dan keterampilan yang sangat berguna di dunia kerja. Saya langsung diterima di perusahaan ternama setelah lulus."</p>
+                        <div class="testimonial-author">
+                            <div class="author-img" style="background-image: url('https://randomuser.me/api/portraits/men/32.jpg');"></div>
+                            <div class="author-info">
+                                <h4>Rizki Pratama</h4>
+                                <p>Alumni Teknik Informatika</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Fasilitas laboratorium di sini sangat lengkap dan modern. Guru-guru juga sangat kompeten dan selalu mendukung siswa untuk berkembang."</p>
+                        <div class="testimonial-author">
+                            <div class="author-img" style="background-image: url('https://randomuser.me/api/portraits/women/44.jpg');"></div>
+                            <div class="author-info">
+                                <h4>Siti Nurhaliza</h4>
+                                <p>Siswa Kelas XII</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Program magang di SMK Bina Harapan sangat membantu saya memahami dunia industri. Saya jadi siap kerja setelah lulus."</p>
+                        <div class="testimonial-author">
+                            <div class="author-img" style="background-image: url('https://randomuser.me/api/portraits/men/67.jpg');"></div>
+                            <div class="author-info">
+                                <h4>Ahmad Fauzi</h4>
+                                <p>Alumni Teknik Mesin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="animate__animated animate__fadeIn">Siap Bergabung dengan Kami?</h2>
+            <p class="animate__animated animate__fadeIn animate__delay-1s">Jangan lewatkan kesempatan ini! Daftar sekarang juga untuk menjadi bagian dari SMK Bina Harapan</p>
+            <a href="register.php" class="btn-cta animate__animated animate__fadeInUp animate__delay-2s">
+                <i class="fas fa-user-plus me-2"></i>Daftar Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-about">
+                        <h3 class="footer-logo">SMK Bina Harapan</h3>
+                        <p>Menyiapkan generasi muda yang berkarakter, berkompeten, dan siap menghadapi tantangan global dengan pendidikan vokasi berkualitas.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-links">
+                        <h3>Link Cepat</h3>
+                        <ul>
+                            <li><a href="#home">Beranda</a></li>
+                            <li><a href="#about">Tentang Kami</a></li>
+                            <li><a href="#programs">Program Keahlian</a></li>
+                            <li><a href="#steps">Cara Pendaftaran</a></li>
+                            <li><a href="#">Pengumuman</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-contact">
+                        <h3>Kontak Kami</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>Jl. Pendidikan No. 123, Kecamatan Kapal Karam, Kota Pelabuhan, 12345</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <p>0851-4679-2357</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <p>info@smkbinaharapan.sch.id</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-globe"></i>
+                            <p>www.smkbinaharapan.sch.id</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 SMK Bina Harapan. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Teknik Informatika -->
+    <div class="modal fade" id="informatikaModal" tabindex="-1" aria-labelledby="informatikaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="informatikaModalLabel">Teknik Informatika</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Program keahlian Teknik Informatika dirancang untuk menghasilkan tenaga ahli middle professional yang kompeten di bidang teknologi informasi dan komunikasi.</p>
+                    
+                    <h5>Kompetensi Keahlian:</h5>
+                    <ul>
+                        <li>Pemrograman Desktop dan Web</li>
+                        <li>Jaringan Komputer dan Administrasi Server</li>
+                        <li>Basis Data</li>
+                        <li>Rekayasa Perangkat Lunak</li>
+                        <li>Keamanan Jaringan</li>
+                    </ul>
+                    
+                    <h5>Peluang Karir:</h5>
+                    <ul>
+                        <li>Programmer</li>
+                        <li>Network Administrator</li>
+                        <li>Database Administrator</li>
+                        <li>Web Developer</li>
+                        <li>IT Support</li>
+                        <li>System Analyst</li>
+                    </ul>
+                    
+                    <h5>Fasilitas:</h5>
+                    <ul>
+                        <li>Laboratorium Komputer dengan spesifikasi tinggi</li>
+                        <li>Laboratorium Jaringan dan Server</li>
+                        <li>Internet berkecepatan tinggi</li>
+                        <li>Software asli dan terbaru</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <a href="register.php" class="btn btn-primary">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Teknik Mesin -->
+    <div class="modal fade" id="mesinModal" tabindex="-1" aria-labelledby="mesinModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mesinModalLabel">Teknik Mesin</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Program keahlian Teknik Mesin mempersiapkan siswa untuk menjadi tenaga ahli di bidang permesinan, manufaktur, dan otomotif.</p>
+                    
+                    <h5>Kompetensi Keahlian:</h5>
+                    <ul>
+                        <li>Pemesinan Konvensional dan CNC</li>
+                        <li>Gambar Teknik dengan CAD/CAM</li>
+                        <li>Pengelasan dan Fabrikasi Logam</li>
+                        <li>Perawatan Mesin Industri</li>
+                        <li>Otomotif</li>
+                    </ul>
+                    
+                    <h5>Peluang Karir:</h5>
+                    <ul>
+                        <li>Teknisi Mesin Industri</li>
+                        <li>Operator CNC</li>
+                        <li>Mekanik Otomotif</li>
+                        <li>Drafter Teknik</li>
+                        <li>Quality Control</li>
+                        <li>Wirausaha di bidang permesinan</li>
+                    </ul>
+                    
+                    <h5>Fasilitas:</h5>
+                    <ul>
+                        <li>Bengkel Pemesinan lengkap</li>
+                        <li>Mesin CNC modern</li>
+                        <li>Bengkel Las dan Fabrikasi</li>
+                        <li>Bengkel Otomotif</li>
+                        <li>Laboratorium Gambar Teknik</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <a href="register.php" class="btn btn-primary">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Teknik Elektronika -->
+    <div class="modal fade" id="elektronikaModal" tabindex="-1" aria-labelledby="elektronikaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="elektronikaModalLabel">Teknik Elektronika</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Program keahlian Teknik Elektronika membekali siswa dengan keterampilan di bidang elektronika industri, telekomunikasi, dan otomasi.</p>
+                    
+                    <h5>Kompetensi Keahlian:</h5>
+                    <ul>
+                        <li>Elektronika Analog dan Digital</li>
+                        <li>Mikrokontroler dan Mikroprosesor</li>
+                        <li>Instalasi dan Jaringan Telekomunikasi</li>
+                        <li>Otomasi Industri (PLC)</li>
+                        <li>Perbaikan Peralatan Elektronik</li>
+                    </ul>
+                    
+                    <h5>Peluang Karir:</h5>
+                    <ul>
+                        <li>Teknisi Elektronika</li>
+                        <li>Teknisi Jaringan Telekomunikasi</li>
+                        <li>Programmer PLC</li>
+                        <li>Engineering Staff</li>
+                        <li>Instrument Technician</li>
+                        <li>Wirausaha di bidang elektronika</li>
+                    </ul>
+                    
+                    <h5>Fasilitas:</h5>
+                    <ul>
+                        <li>Laboratorium Elektronika Analog dan Digital</li>
+                        <li>Laboratorium Mikrokontroler</li>
+                        <li>Laboratorium PLC dan Otomasi</li>
+                        <li>Laboratorium Telekomunikasi</li>
+                        <li>Workshop Perbaikan Peralatan Elektronik</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <a href="register.php" class="btn btn-primary">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                  
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
